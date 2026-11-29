@@ -1,13 +1,19 @@
-class Solution:
-    def friendRequests(self, n: int, restrictions: List[List[int]], requests: List[List[int]]) -> List[bool]:
-        parent = list(range(n))
+class Solution(object):
+    def friendRequests(self, n, restrictions, requests):
+        """
+        :type n: int
+        :type restrictions: List[List[int]]
+        :type requests: List[List[int]]
+        :rtype: List[bool]
+        """
+        parent = list(xrange(n))
         rank = [0] * n
-        def find(x: int) -> int:
+        def find(x):
             while parent[x] != x:
                 parent[x] = parent[parent[x]]
                 x = parent[x]
             return x
-        def union(a: int, b: int) -> None:
+        def union(a, b):
             if rank[a] < rank[b]:
                 parent[a] = b
             elif rank[a] > rank[b]:
@@ -35,3 +41,4 @@ class Solution:
             else:
                 result.append(False)
         return result
+        
