@@ -1,20 +1,31 @@
-class Solution:
-    def nthUglyNumber(self, n: int, a: int, b: int, c: int) -> int:
-        ab = math.lcm(a, b)
-        bc = math.lcm(b, c)
-        ac = math.lcm(a, c)
-        abc = math.lcm(ab, c)
-        def count_ugly(x: int) -> int:
-            return (
-                x // a + x // b + x // c - x // ab - x // bc - x // ac + x // abc
-            )
+class Solution(object):
+    def nthUglyNumber(self, n, a, b, c):
+        """
+        :type n: int
+        :type a: int
+        :type b: int
+        :type c: int
+        :rtype: int
+        """
+        def gcd(x, y):
+            while y:
+                x, y = y, x % y
+            return x
+        def lcm(x, y):
+            return (x // gcd(x, y)) * y
+        ab = lcm(a, b)
+        bc = lcm(b, c)
+        ac = lcm(a, c)
+        abc = lcm(ab, c)
         low, high = 1, 2 * 10**9
         while low < high:
             mid = (low + high) // 2
-            if count_ugly(mid) >= n:
+            count = (
+                mid // a + mid // b + mid // c - mid // ab - mid // bc - mid // ac + mid // abc
+            )
+            if count >= n:
                 high = mid
             else:
                 low = mid + 1
         return low
-
         
