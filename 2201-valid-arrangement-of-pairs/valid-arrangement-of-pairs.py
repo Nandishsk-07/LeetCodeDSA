@@ -1,5 +1,9 @@
-class Solution:
-    def validArrangement(self, pairs: list[list[int]]) -> list[list[int]]:
+class Solution(object):
+    def validArrangement(self, pairs):
+        """
+        :type pairs: List[List[int]]
+        :rtype: List[List[int]]
+        """
         adj = defaultdict(list)
         in_deg = defaultdict(int)
         out_deg = defaultdict(int)
@@ -22,5 +26,5 @@ class Solution:
             else:
                 path.append(stack.pop())
         path.reverse()
-        return [[path[i], path[i + 1]] for i in range(len(path) - 1)]
+        return [[path[i], path[i + 1]] for i in xrange(len(path) - 1)]
         
