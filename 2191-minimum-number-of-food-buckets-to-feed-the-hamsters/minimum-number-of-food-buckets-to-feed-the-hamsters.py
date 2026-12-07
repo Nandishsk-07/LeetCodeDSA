@@ -1,5 +1,9 @@
-class Solution:
-    def minimumBuckets(self, hamsters: str) -> int:
+class Solution(object):
+    def minimumBuckets(self, hamsters):
+        """
+        :type hamsters: str
+        :rtype: int
+        """
         n = len(hamsters)
         buckets = 0
         i = 0
@@ -16,4 +20,5 @@ class Solution:
             else:
                 i += 1
         return buckets
+
         
