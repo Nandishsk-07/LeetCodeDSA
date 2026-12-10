@@ -1,5 +1,10 @@
-class Solution:
-    def arrayChange(self, nums: list[int], operations: list[list[int]]) -> list[int]:
+class Solution(object):
+    def arrayChange(self, nums, operations):
+        """
+        :type nums: List[int]
+        :type operations: List[List[int]]
+        :rtype: List[int]
+        """
         pos = {val: idx for idx, val in enumerate(nums)}
         for old_val, new_val in operations:
             idx = pos.pop(old_val)
