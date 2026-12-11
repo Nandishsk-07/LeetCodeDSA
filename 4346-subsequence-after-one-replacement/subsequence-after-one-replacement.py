@@ -1,12 +1,17 @@
-class Solution:
-    def canMakeSubsequence(self, s: str, t: str) -> bool:
+class Solution(object):
+    def canMakeSubsequence(self, s, t):
+        """
+        :type s: str
+        :type t: str
+        :rtype: bool
+        """
         n, m = len(s), len(t)
         if n > m:
             return False
         pref = [m + 1] * (n + 1)
         pref[0] = 0
         j = 0
-        for i in range(n):
+        for i in xrange(n):
             while j < m and t[j] != s[i]:
                 j += 1
             if j < m:
@@ -19,7 +24,7 @@ class Solution:
         suff = [-1] * (n + 1)
         suff[n] = m
         j = m - 1
-        for i in range(n - 1, -1, -1):
+        for i in xrange(n - 1, -1, -1):
             while j >= 0 and t[j] != s[i]:
                 j -= 1
             if j >= 0:
@@ -27,7 +32,7 @@ class Solution:
                 j -= 1
             else:
                 break
-        for i in range(n):
+        for i in xrange(n):
             if pref[i] < suff[i + 1]:
                 return True
         return False
