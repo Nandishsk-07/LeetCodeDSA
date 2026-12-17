@@ -1,20 +1,24 @@
-class Solution:
-    def longestArithmetic(self, nums: List[int]) -> int:
+class Solution(object):
+    def longestArithmetic(self, nums):
+        """
+        :type nums: List[int]
+        :rtype: int
+        """
         n = len(nums)
         if n <= 3:
             return n
         left = [2] * n
         left[0] = 1
-        for i in range(2, n):
+        for i in xrange(2, n):
             if nums[i] - nums[i - 1] == nums[i - 1] - nums[i - 2]:
                 left[i] = left[i - 1] + 1
         right = [2] * n
         right[n - 1] = 1
-        for i in range(n - 3, -1, -1):
+        for i in xrange(n - 3, -1, -1):
             if nums[i + 1] - nums[i] == nums[i + 2] - nums[i + 1]:
                 right[i] = right[i + 1] + 1
         ans = max(max(left), 1 + right[1], left[n - 2] + 1)
-        for i in range(1, n - 1):
+        for i in xrange(1, n - 1):
             ans = max(ans, left[i - 1] + 1, 1 + right[i + 1])
             if (nums[i + 1] - nums[i - 1]) % 2 == 0:
                 d = (nums[i + 1] - nums[i - 1]) // 2
@@ -22,5 +26,4 @@ class Solution:
                 right_len = right[i + 1] if (i + 2 < n and nums[i + 2] - nums[i + 1] == d) else 1
                 ans = max(ans, left_len + 1 + right_len)
         return ans
-
         
