@@ -1,10 +1,14 @@
-class Solution:
-    def subArrayRanges(self, nums: list[int]) -> int:
+class Solution(object):
+    def subArrayRanges(self, nums):
+        """
+        :type nums: List[int]
+        :rtype: int
+        """
         n = len(nums)
-        def sum_subarray_extremes(is_max: bool) -> int:
+        def sum_subarray_extremes(is_max):
             total = 0
             stack = []
-            for right in range(n + 1):
+            for right in xrange(n + 1):
                 while stack and (
                     right == n
                     or (nums[stack[-1]] <= nums[right] if is_max else nums[stack[-1]] >= nums[right])
