@@ -1,5 +1,9 @@
-class Solution:
-    def appealSum(self, s: str) -> int:
+class Solution(object):
+    def appealSum(self, s):
+        """
+        :type s: str
+        :rtype: int
+        """
         last_pos = [-1] * 26
         total = 0
         cur = 0
