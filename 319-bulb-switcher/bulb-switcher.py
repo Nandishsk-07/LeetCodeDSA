@@ -1,4 +1,8 @@
-class Solution:
-    def bulbSwitch(self, n: int) -> int:
-        return math.isqrt(n)
+class Solution(object):
+    def bulbSwitch(self, n):
+        """
+        :type n: int
+        :rtype: int
+        """
+        return int(math.sqrt(n))
         
