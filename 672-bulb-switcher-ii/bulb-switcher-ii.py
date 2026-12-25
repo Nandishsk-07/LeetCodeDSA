@@ -1,5 +1,10 @@
-class Solution:
-    def flipLights(self, n: int, presses: int) -> int:
+class Solution(object):
+    def flipLights(self, n, presses):
+        """
+        :type n: int
+        :type presses: int
+        :rtype: int
+        """
         if presses == 0:
             return 1
         if n == 1:
