@@ -1,5 +1,9 @@
-class Solution:
-    def minLights(self, lights: list[int]) -> int:
+class Solution(object):
+    def minLights(self, lights):
+        """
+        :type lights: List[int]
+        :rtype: int
+        """
         n = len(lights)
         diff = [0] * (n + 1)
         for i, v in enumerate(lights):
@@ -11,7 +15,7 @@ class Solution:
         active = 0
         covered_until = -1
         added = 0
-        for i in range(n):
+        for i in xrange(n):
             active += diff[i]
             if active == 0 and i > covered_until:
                 added += 1
