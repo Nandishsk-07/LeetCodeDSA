@@ -1,5 +1,10 @@
-class Solution:
-    def kthDistinct(self, arr: list[str], k: int) -> str:
+class Solution(object):
+    def kthDistinct(self, arr, k):
+        """
+        :type arr: List[str]
+        :type k: int
+        :rtype: str
+        """
         counts = Counter(arr)
         for s in arr:
             if counts[s] == 1:
@@ -7,3 +12,4 @@ class Solution:
                 if k == 0:
                     return s
         return ""
+        
