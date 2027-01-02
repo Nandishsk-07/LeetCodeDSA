@@ -1,9 +1,5 @@
-class Solution(object):
-    def secondHighest(self, s):
-        """
-        :type s: str
-        :rtype: int
-        """
+class Solution:
+    def secondHighest(self, s: str) -> int:
         first = second = -1
         for ch in s:
             if ch.isdigit():
